@@ -1,0 +1,276 @@
+
+/* =================================
+   CREATE PRODUCTION PAGE
+================================= */
+
+.create-production-page {
+    min-height: 100vh;
+    padding: 50px 7%;
+    background-color: #F8F3EA;
+    font-family: "DM Sans", sans-serif;
+    color: #35121F;
+}
+
+/* =================================
+   PAGE HEADER
+================================= */
+
+.create-production-header {
+    max-width: 850px;
+    margin: 0 auto 35px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 35px;
+    color: #9B7840;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #35121F;
+}
+
+.page-eyebrow {
+    display: block;
+    color: #9B7840;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.create-production-header h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: #35121F;
+    margin-bottom: 8px;
+}
+
+.create-production-header > p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #766B6E;
+}
+
+/* =================================
+   FORM CONTAINER
+================================= */
+
+.create-production-container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(53, 18, 31, 0.09);
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(53, 18, 31, 0.06);
+}
+
+/* =================================
+   FORM SECTION HEADINGS
+================================= */
+
+.form-section-heading {
+    margin-bottom: 25px;
+}
+
+.form-section-heading h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #35121F;
+    margin-bottom: 6px;
+}
+
+.form-section-heading p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #8A7D7D;
+}
+
+.subsection-heading {
+    padding-top: 30px;
+    margin-top: 15px;
+    border-top: 1px solid #EEE8E3;
+}
+
+/* =================================
+   FORM LAYOUT
+================================= */
+
+.create-production-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #35121F;
+}
+
+.form-group label span {
+    color: #A45B45;
+}
+
+/* =================================
+   INPUTS AND TEXTAREA
+================================= */
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #DED5D1;
+    border-radius: 5px;
+    background-color: #FFFEFC;
+    color: #35121F;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input {
+    min-height: 48px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 125px;
+    line-height: 1.7;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #AAA0A0;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #C5A15A;
+    box-shadow: 0 0 0 3px rgba(197, 161, 90, 0.1);
+}
+
+/* DATE INPUT */
+
+.form-group input[type="date"] {
+    cursor: pointer;
+    color: #766B6E;
+}
+
+/* =================================
+   ERROR MESSAGE
+================================= */
+
+.form-error {
+    padding: 12px 15px;
+    border-radius: 5px;
+    background-color: #FCEDEC;
+    color: #A33C35;
+    font-size: 12px;
+}
+
+/* =================================
+   FORM ACTIONS
+================================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    padding-top: 25px;
+    margin-top: 15px;
+    border-top: 1px solid #EEE8E3;
+}
+
+.cancel-production-btn,
+.submit-production-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    padding: 13px 22px;
+    border-radius: 5px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cancel-production-btn {
+    background-color: transparent;
+    border: 1px solid #DED5D1;
+    color: #766B6E;
+}
+
+.cancel-production-btn:hover {
+    border-color: #35121F;
+    color: #35121F;
+}
+
+.submit-production-btn {
+    background-color: #35121F;
+    border: 1px solid #35121F;
+    color: #F8F3EA;
+}
+
+.submit-production-btn:hover {
+    background-color: #C5A15A;
+    border-color: #C5A15A;
+    color: #35121F;
+}
+
+/* =================================
+   RESPONSIVENESS
+================================= */
+
+@media (max-width: 650px) {
+    .create-production-page {
+        padding: 30px 5%;
+    }
+
+    .create-production-header h1 {
+        font-size: 36px;
+    }
+
+    .create-production-container {
+        padding: 28px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .cancel-production-btn,
+    .submit-production-btn {
+        width: 100%;
+    }
+}

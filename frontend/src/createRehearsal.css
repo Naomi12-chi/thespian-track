@@ -1,0 +1,182 @@
+
+/* CREATE REHEARSAL PAGE */
+
+.create-rehearsal-page {
+    min-height: 100vh;
+    padding: 50px 7%;
+    background: #f8f7f2;
+    color: #252525;
+}
+
+/* PAGE HEADER */
+
+.create-rehearsal-header {
+    max-width: 750px;
+    margin: 0 auto 35px;
+}
+
+.create-rehearsal-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #252525;
+}
+
+.create-rehearsal-header p {
+    color: #777;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+}
+
+.create-rehearsal-header a {
+    display: inline-block;
+    color: #8a6b16;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.create-rehearsal-header a:hover {
+    color: #b28b24;
+}
+
+/* FORM CONTAINER */
+
+.create-rehearsal-container {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #ece9df;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
+}
+
+.create-rehearsal-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* FORM GROUPS */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dedbd2;
+    border-radius: 7px;
+    background: #fdfdfc;
+    color: #292929;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.form-group input {
+    min-height: 47px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aaa69c;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #c49a32;
+    box-shadow: 0 0 0 3px rgba(196, 154, 50, 0.12);
+}
+
+/* TIME INPUTS */
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    min-width: 0;
+}
+
+/* ERROR MESSAGE */
+
+.form-error {
+    color: #c0392b;
+    font-size: 0.85rem;
+    background: #fff1ef;
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 3px solid #c0392b;
+}
+
+/* SUBMIT BUTTON */
+
+.create-rehearsal-container button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+     background-color: #35121F;
+    border: 1px solid #35121F;
+    color: #F8F3EA;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease,
+                transform 0.3s ease;
+}
+
+.create-rehearsal-container button:hover {
+    background-color: #C5A15A;
+    border-color: #C5A15A;
+    color: #35121F;
+    transform: translateY(-2px);
+}
+
+.create-rehearsal-container button:active {
+    transform: translateY(0);
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .create-rehearsal-page {
+        padding: 35px 5%;
+    }
+
+    .create-rehearsal-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .create-rehearsal-container {
+        padding: 23px 18px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 22px;
+    }
+}

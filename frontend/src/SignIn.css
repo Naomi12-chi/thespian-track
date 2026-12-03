@@ -1,0 +1,172 @@
+
+/* SIGN IN FORM CONTAINER */
+
+.signin-form-container {
+    width: 100%;
+    background-color: #FFFFFF;
+    padding: 45px 40px;
+    border: 1px solid rgba(53, 18, 31, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(53, 18, 31, 0.08);
+}
+
+
+/* HEADING */
+
+.signin-form-container h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #35121F;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.signin-form-container > p {
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #766B6E;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+/* FORM */
+
+.signin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.signin-form > label {
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #35121F;
+    margin-top: 8px;
+}
+
+.signin-form > input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #DED5D1;
+    border-radius: 5px;
+    background-color: #FFFEFC;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    color: #35121F;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.signin-form > input:focus {
+    border-color: #C5A15A;
+}
+
+.signin-form > input::placeholder {
+    color: #AAA0A0;
+}
+
+
+/* REMEMBER ME AND FORGOT PASSWORD */
+
+.signin-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0 20px;
+    gap: 10px;
+}
+
+.signin-options label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    color: #766B6E;
+}
+
+.signin-options input {
+    accent-color: #35121F;
+}
+
+.signin-options a {
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    color: #9B7840;
+    text-decoration: none;
+}
+
+.signin-options a:hover {
+    text-decoration: underline;
+}
+
+
+/* SIGN IN BUTTON */
+
+.signin-form button {
+    width: 100%;
+    padding: 15px;
+    background-color: #35121F;
+    color: #F8F3EA;
+    border: 1px solid #35121F;
+    border-radius: 5px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.signin-form button:hover {
+    background-color: #C5A15A;
+    border-color: #C5A15A;
+    color: #35121F;
+}
+
+
+/* SIGN UP REDIRECT */
+
+.signin-form-container .signup-redirect {
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    color: #766B6E;
+    margin: 25px 0 0;
+    text-align: center;
+}
+
+.signup-redirect a {
+    color: #9B7840;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 3px;
+}
+
+.signup-redirect a:hover {
+    text-decoration: underline;
+}
+
+
+/* RESPONSIVENESS */
+
+@media (max-width: 480px) {
+
+    .signin-form-container {
+        padding: 35px 22px;
+    }
+
+    .signin-form-container h1 {
+        font-size: 32px;
+    }
+
+    .signin-form-container > p {
+        font-size: 13px;
+    }
+
+    .signin-options {
+        flex-wrap: wrap;
+    }
+}

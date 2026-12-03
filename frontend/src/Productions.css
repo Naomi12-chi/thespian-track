@@ -1,0 +1,415 @@
+
+/* ==============================
+   PRODUCTIONS PAGE
+================================= */
+
+.productions-page {
+    min-height: 100vh;
+    padding: 55px 7%;
+    background-color: #F8F3EA;
+    font-family: "DM Sans", sans-serif;
+    color: #35121F;
+}
+
+/* ==============================
+   PAGE HEADER
+================================= */
+
+.productions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 45px;
+}
+
+.page-eyebrow {
+    display: inline-block;
+    color: #9B7840;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.productions-header h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: #35121F;
+    margin-bottom: 8px;
+}
+
+.productions-header p {
+    font-size: 14px;
+    color: #766B6E;
+    line-height: 1.7;
+}
+
+/* CREATE PRODUCTION BUTTON */
+
+.create-production-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    background-color: #35121F;
+    color: #F8F3EA;
+    border: 1px solid #35121F;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.create-production-btn span {
+    font-size: 21px;
+    line-height: 1;
+}
+
+.create-production-btn:hover {
+    background-color: #C5A15A;
+    border-color: #C5A15A;
+    color: #35121F;
+}
+
+/* ==============================
+   PRODUCTION SUMMARY
+================================= */
+
+.production-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 55px;
+}
+
+.summary-card {
+    background-color: #FFFFFF;
+    padding: 25px 28px;
+    border: 1px solid rgba(53, 18, 31, 0.08);
+    border-radius: 7px;
+    box-shadow: 0 5px 20px rgba(53, 18, 31, 0.035);
+}
+
+.summary-label {
+    display: block;
+    color: #766B6E;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.summary-card h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #35121F;
+}
+
+/* ==============================
+   PRODUCTION SECTION HEADING
+================================= */
+
+.production-section-heading {
+    margin-bottom: 22px;
+}
+
+.production-section-heading h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #35121F;
+    margin-bottom: 5px;
+}
+
+.production-section-heading p {
+    font-size: 13px;
+    color: #766B6E;
+}
+
+/* ==============================
+   SEARCH AND FILTERS
+================================= */
+
+.production-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.production-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 300px;
+    padding: 12px 15px;
+    background-color: #FFFFFF;
+    border: 1px solid #DED5D1;
+    border-radius: 5px;
+}
+
+.production-search span {
+    font-size: 23px;
+    color: #9B7840;
+}
+
+.production-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    color: #35121F;
+}
+
+.production-search input::placeholder {
+    color: #AAA0A0;
+}
+
+.production-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.production-filters button {
+    padding: 10px 16px;
+    border: 1px solid #DED5D1;
+    border-radius: 4px;
+    background-color: transparent;
+    color: #766B6E;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.production-filters button:hover {
+    border-color: #C5A15A;
+    color: #35121F;
+}
+
+.production-filters button.active {
+    background-color: #35121F;
+    border-color: #35121F;
+    color: #F8F3EA;
+}
+
+/* ==============================
+   PRODUCTION CARDS
+================================= */
+
+.production-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.production-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    padding: 25px;
+    border: 1px solid rgba(53, 18, 31, 0.09);
+    border-radius: 7px;
+    box-shadow: 0 5px 20px rgba(53, 18, 31, 0.035);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.production-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(53, 18, 31, 0.09);
+}
+
+.production-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.production-category {
+    color: #9B7840;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.production-status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.production-status.ongoing {
+    background-color: #E9F2E8;
+    color: #426B42;
+}
+
+.production-status.upcoming {
+    background-color: #F8EEDC;
+    color: #92702E;
+}
+
+.production-status.completed {
+    background-color: #EFE8EC;
+    color: #70475D;
+}
+
+.production-card h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #35121F;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.production-description {
+    color: #766B6E;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    min-height: 65px;
+}
+
+/* PRODUCTION DETAILS */
+
+.production-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 0;
+    border-top: 1px solid #EEE8E3;
+    border-bottom: 1px solid #EEE8E3;
+    margin-top: auto;
+}
+
+.production-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.production-details span {
+    font-size: 10px;
+    color: #A09591;
+}
+
+.production-details strong {
+    font-size: 12px;
+    font-weight: 600;
+    color: #35121F;
+}
+
+/* VIEW PRODUCTION */
+
+.view-production-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    color: #9B7840;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.view-production-btn span {
+    font-size: 19px;
+}
+
+.view-production-btn:hover {
+    color: #35121F;
+}
+
+/* ==============================
+   EMPTY STATE
+================================= */
+
+.production-empty-state {
+    grid-column: 1 / -1;
+    padding: 65px 20px;
+    background-color: #FFFFFF;
+    border: 1px dashed #D6C9C2;
+    border-radius: 7px;
+    text-align: center;
+}
+
+.production-empty-state h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 27px;
+    color: #35121F;
+    margin-bottom: 8px;
+}
+
+.production-empty-state p {
+    font-size: 13px;
+    color: #766B6E;
+}
+
+/* ==============================
+   RESPONSIVENESS
+================================= */
+
+@media (max-width: 1000px) {
+    .production-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .production-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .production-search {
+        width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+    .productions-page {
+        padding: 35px 5%;
+    }
+
+    .productions-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .productions-header h1 {
+        font-size: 40px;
+    }
+
+    .production-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 40px;
+    }
+
+    .summary-card {
+        padding: 20px;
+    }
+
+    .production-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .production-filters {
+        width: 100%;
+    }
+
+    .production-filters button {
+        flex: 1;
+    }
+}
