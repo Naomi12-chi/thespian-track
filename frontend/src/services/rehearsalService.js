@@ -46,3 +46,11 @@ export function deleteRehearsal(productionId, rehearsalId) {
 export function getMyRehearsalCount() {
   return request(`/dashboard/rehearsal-count`);
 }
+
+export function getMyUpcomingRehearsalsCount() {
+  return request(`/dashboard/upcoming-rehearsals-count`);
+}
+
+export function getMyAttendanceRate() {
+  return request(`/dashboard/attendance-rate`);
+}

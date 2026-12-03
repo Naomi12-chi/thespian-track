@@ -33,13 +33,34 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/productions" element={<Productions />} />
             <Route path="/productions/create" element={<CreateProduction />} />
-            <Route path="/productions/:productionId" element={<ProductionDetails />} />
-            <Route path="/productions/:productionId/members" element={<ProductionMembers />} />
-            <Route path="/productions/:productionId/rehearsals" element={<Rehearsals />} />
-            <Route path="/productions/:productionId/rehearsals/create" element={<CreateRehearsal />} />
-            <Route path="/productions/:productionId/rehearsals/:rehearsalId/edit" element={<EditRehearsal />} />
-            <Route path="/productions/:productionId/attendance" element={<Attendance />} />
-            <Route path="/productions/:productionId/announcements" element={<Announcements />} />
+            <Route
+              path="/productions/:productionId"
+              element={<ProductionDetails />}
+            />
+            <Route
+              path="/productions/:productionId/members"
+              element={<ProductionMembers />}
+            />
+            <Route
+              path="/productions/:productionId/rehearsals"
+              element={<Rehearsals />}
+            />
+            <Route
+              path="/productions/:productionId/rehearsals/create"
+              element={<CreateRehearsal />}
+            />
+            <Route
+              path="/productions/:productionId/rehearsals/:rehearsalId/edit"
+              element={<EditRehearsal />}
+            />
+            <Route
+              path="/productions/:productionId/attendance"
+              element={<Attendance />}
+            />
+            <Route
+              path="/productions/:productionId/announcements"
+              element={<Announcements />}
+            />
             <Route path="/rehearsals" element={<Rehearsals />} />
             <Route path="/rehearsals/create" element={<CreateRehearsal />} />
             <Route path="/attendance" element={<MyAttendance />} />

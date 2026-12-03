@@ -1,6 +1,6 @@
 
 import AuthLayout from "../components/auth/AuthLayout";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import "../SignUp.css";
 import { createAccount } from "../services/authService";
@@ -13,6 +13,8 @@ export default function SignUp() {
         password: "",
         confirmPassword: ""
     });
+
+    const navigate = useNavigate();
 
     const handleChange = (e) => {
         setFormData({
@@ -38,7 +40,8 @@ export default function SignUp() {
             );
 
             console.log(newAccount);
-            alert(newAccount.message);
+            // alert(newAccount.message); // Removed alert, navigate instead
+            navigate("/dashboard");
         } catch (error) {
             alert(error.message);
         }

@@ -118,11 +118,63 @@ const getMyRehearsalCount = asyncHandler(async (req, res) => {
   res.json({ totalRehearsals });
 });
 
+const getMyUpcomingRehearsalsCount = asyncHandler(async (req, res) => {
+  const memberships = await ProductionMember.find({
+    user: req.user._id,
+  }).select("production");
+
+  const productionIds = memberships.map((membership) => membership.production);
+
+  const now = new Date();
+  const upcomingRehearsals = await Rehearsal.countDocuments({
+    production: { $in: productionIds },
+    status: "scheduled",
+    startTime: { $gte: now },
+  });
+
+  res.json({ upcomingRehearsals });
+});
+
+const getMyAttendanceRate = asyncHandler(async (req, res) => {
+  const memberships = await ProductionMember.find({
+    user: req.user._id,
+  }).select("production");
+
+  const productionIds = memberships.map((membership) => membership.production);
+
+  if (productionIds.length === 0) {
+    return res.json({ attendanceRate: "0%" });
+  }
+
+  const Attendance = require("../models/Attendance");
+  const Rehearsal = require("../models/Rehearsal");
+
+  const rehearsals = await Rehearsal.find({ production: { $in: productionIds } }).select("_id");
+  const rehearsalIds = rehearsals.map((r) => r._id);
+
+  if (rehearsalIds.length === 0) {
+    return res.json({ attendanceRate: "0%" });
+  }
+
+  const attendanceRecords = await Attendance.find({
+    rehearsal: { $in: rehearsalIds },
+    user: req.user._id,
+  });
+
+  const totalRehearsals = rehearsalIds.length;
+  const attendedCount = attendanceRecords.filter((r) => r.status === "present").length;
+  const rate = totalRehearsals > 0 ? Math.round((attendedCount / totalRehearsals) * 100) : 0;
+
+  res.json({ attendanceRate: `${rate}%` });
+});
+
 module.exports = {
   createRehearsal,
   listRehearsals,
   getRehearsal,
   updateRehearsal,
   deleteRehearsal,
-  getMyRehearsalCount
+  getMyRehearsalCount,
+  getMyUpcomingRehearsalsCount,
+  getMyAttendanceRate
 };

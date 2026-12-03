@@ -9,7 +9,7 @@ import ProductionImage from "../assets/Theatrical.png";
 
 import { useState, useEffect } from "react";
 import { getMyProductions } from "../services/productionService";
-import { getMyRehearsalCount } from "../services/rehearsalService";
+import { getMyRehearsalCount, getMyUpcomingRehearsalsCount, getMyAttendanceRate } from "../services/rehearsalService";
 import { getMyAnnouncements } from "../services/announcementService";
 import { getProductionRehearsals } from "../services/rehearsalService";
 
@@ -49,6 +49,12 @@ export default function Dashboard() {
   const [rehearsalCount, setRehearsalCount] = useState(0);
   const [rehearsalLoading, setRehearsalLoading] = useState(true);
 
+  const [upcomingRehearsalsCount, setUpcomingRehearsalsCount] = useState(0);
+  const [upcomingCountLoading, setUpcomingCountLoading] = useState(true);
+
+  const [attendanceRate, setAttendanceRate] = useState("--");
+  const [attendanceRateLoading, setAttendanceRateLoading] = useState(true);
+
   const [announcements, setAnnouncements] = useState([]);
   const [announcementLoading, setAnnouncementLoading] = useState(true);
 
@@ -74,7 +80,7 @@ export default function Dashboard() {
     const fetchRehearsalCount = async () => {
       try {
         const data = await getMyRehearsalCount();
-        setRehearsalCount(data);
+        setRehearsalCount(data.totalRehearsals || 0);
       } catch (error) {
         console.error(error.message);
       } finally {
@@ -83,6 +89,36 @@ export default function Dashboard() {
     };
 
     fetchRehearsalCount();
+  }, []);
+
+  useEffect(() => {
+    const fetchUpcomingCount = async () => {
+      try {
+        const data = await getMyUpcomingRehearsalsCount();
+        setUpcomingRehearsalsCount(data.upcomingRehearsals || 0);
+      } catch (error) {
+        console.error(error.message);
+      } finally {
+        setUpcomingCountLoading(false);
+      }
+    };
+
+    fetchUpcomingCount();
+  }, []);
+
+  useEffect(() => {
+    const fetchAttendanceRate = async () => {
+      try {
+        const data = await getMyAttendanceRate();
+        setAttendanceRate(data.attendanceRate || "0%");
+      } catch (error) {
+        console.error(error.message);
+      } finally {
+        setAttendanceRateLoading(false);
+      }
+    };
+
+    fetchAttendanceRate();
   }, []);
 
   useEffect(() => {
@@ -179,9 +215,9 @@ export default function Dashboard() {
 
           <StatCard
             number={
-              rehearsalLoading
+              upcomingCountLoading
                 ? "..."
-                : rehearsalCount.toString().padStart(2, "0")
+                : upcomingRehearsalsCount.toString().padStart(2, "0")
             }
             status="Scheduled"
             title="Upcoming Rehearsals"
@@ -200,10 +236,14 @@ export default function Dashboard() {
           />
 
           <StatCard
-            number="--"
-            status="Today"
+            number={
+              attendanceRateLoading
+                ? "..."
+                : attendanceRate
+            }
+            status="Overall"
             title="Attendance Rate"
-            description="Attendance recorded for today's rehearsals"
+            description="Your attendance across all rehearsals"
           />
         </section>
 

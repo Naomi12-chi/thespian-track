@@ -298,3 +298,505 @@
         padding: 18px;
     }
 }
+
+/* =================================
+   CAST & CREW (PRODUCTION MEMBERS)
+================================= */
+
+.members-page {
+    min-height: 100vh;
+    padding: 30px;
+    background: #F8F3EA;
+    color: #292326;
+    font-family: Arial, sans-serif;
+}
+
+/* Breadcrumb */
+.members-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    font-size: 13px;
+    color: #766D70;
+}
+
+.members-breadcrumb a {
+    color: #766D70;
+    text-decoration: none;
+}
+
+.members-breadcrumb a:hover {
+    color: #35121F;
+}
+
+/* Header */
+.members-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.members-eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #8A6B16;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.members-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: #35121F;
+    margin: 0 0 10px;
+}
+
+.members-heading > p {
+    color: #766D70;
+    font-size: 14px;
+    margin: 0;
+}
+
+.members-role {
+    background: #F0E5C9;
+    color: #654D1E;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+/* Alerts */
+.members-alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.members-alert.error {
+    background: #FDEDEC;
+    color: #C0392B;
+    border: 1px solid #FADBD8;
+}
+
+.members-alert.success {
+    background: #E8F8F5;
+    color: #27AE60;
+    border: 1px solid #A9DFBF;
+}
+
+/* Actions */
+.members-actions {
+    margin-bottom: 24px;
+}
+
+.add-member-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: #35121F;
+    color: #F8F3EA;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.add-member-btn:hover {
+    background: #C5A15A;
+    color: #35121F;
+}
+
+/* Form Section */
+.member-form-section {
+    background: #FFFCF7;
+    border: 1px solid #E8DED0;
+    border-top: 4px solid #35121F;
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 15px rgba(53, 18, 31, 0.03);
+}
+
+.member-form-section h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #35121F;
+    margin: 0 0 20px;
+}
+
+/* Form Styles */
+.member-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.member-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.member-form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #35121F;
+}
+
+.member-form label span {
+    color: #C0392B;
+}
+
+.member-form input,
+.member-form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #D9CDBD;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #292326;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.member-form input:focus,
+.member-form select:focus {
+    outline: none;
+    border-color: #C5A15A;
+    box-shadow: 0 0 0 3px rgba(197, 161, 90, 0.15);
+}
+
+.form-error {
+    color: #C0392B;
+    font-size: 13px;
+    background: #FDEDEC;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border-left: 3px solid #C0392B;
+}
+
+.form-success {
+    color: #27AE60;
+    font-size: 13px;
+    background: #E8F8F5;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border-left: 3px solid #27AE60;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.cancel-btn,
+.submit-btn {
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.cancel-btn {
+    background: transparent;
+    color: #35121F;
+    border: 1px solid #C5A15A;
+}
+
+.cancel-btn:hover {
+    background: #FDF3E7;
+}
+
+.submit-btn {
+    background: #35121F;
+    color: #F8F3EA;
+}
+
+.submit-btn:hover {
+    background: #C5A15A;
+    color: #35121F;
+}
+
+/* Members List */
+.members-list {
+    margin-top: 8px;
+}
+
+.members-empty {
+    background: #FFFCF7;
+    border: 1px dashed #D7C7B3;
+    border-radius: 8px;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.members-empty h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #35121F;
+    margin: 0 0 10px;
+}
+
+.members-empty p {
+    color: #766D70;
+    font-size: 14px;
+    margin: 0;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.members-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Member Card */
+.member-card {
+    background: #FFFFFF;
+    border: 1px solid #E8DED0;
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    transition: all 0.2s ease;
+}
+
+.member-card:hover {
+    border-color: #C5A15A;
+    box-shadow: 0 6px 20px rgba(53, 18, 31, 0.05);
+}
+
+.member-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    flex: 1;
+}
+
+.member-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #35121F 0%, #46132F 100%);
+    color: #F8F3EA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.member-details {
+    min-width: 0;
+}
+
+.member-details h3 {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #292326;
+    margin: 0 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.member-details p {
+    color: #766D70;
+    font-size: 13px;
+    margin: 0 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis.
+}
+
+.member-system-role {
+    display: inline-block;
+    font-size: 11px;
+    color: #8A6B16;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Member Role Section */
+.member-role-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.member-role-section label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 180px;
+}
+
+.member-role-section label span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #766D70;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.member-role-section select {
+    padding: 10px 12px;
+    border: 1px solid #D9CDBD;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #292326;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s.
+}
+
+.member-role-section select:focus {
+    outline: none;
+    border-color: #C5A15A;
+}
+
+.member-role-section select:disabled {
+    background: #F5F0EB;
+    color: #A0968D;
+    cursor: not-allowed;
+}
+
+.remove-member-btn {
+    padding: 10px 16px;
+    background: transparent;
+    color: #C0392B;
+    border: 1px solid #C0392B;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.remove-member-btn:hover {
+    background: #C0392B;
+    color: #FFFFFF;
+}
+
+/* Responsive for Members */
+@media (max-width: 768px) {
+    .members-page {
+        padding: 20px;
+    }
+
+    .members-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px.
+    }
+
+    .members-heading h1 {
+        font-size: 28px.
+    }
+
+    .member-card {
+        flex-direction: column.
+        align-items: flex-start.
+        gap: 16px.
+        padding: 18px 20px.
+    }
+
+    .member-role-section {
+        width: 100%;
+        justify-content: space-between.
+    }
+
+    .member-role-section label {
+        min-width: 140px.
+        flex-direction: row.
+        align-items: center.
+        gap: 10px.
+    }
+
+    .member-role-section label span {
+        white-space: nowrap.
+    }
+
+    .member-form-section {
+        padding: 22px.
+    }
+}
+
+@media (max-width: 480px) {
+    .members-page {
+        padding: 15px.
+    }
+
+    .members-heading h1 {
+        font-size: 24px.
+    }
+
+    .member-avatar {
+        width: 42px.
+        height: 42px.
+        font-size: 16px.
+    }
+
+    .member-details h3 {
+        font-size: 15px.
+    }
+
+    .member-role-section {
+        flex-direction: column.
+        align-items: stretch.
+        gap: 12px.
+    }
+
+    .member-role-section label {
+        width: 100%.
+        flex-direction: column.
+        align-items: stretch.
+    }
+
+    .remove-member-btn {
+        width: 100%.
+    }
+
+    .form-actions {
+        flex-direction: column.
+    }
+
+    .cancel-btn,
+    .submit-btn {
+        width: 100%.
+    }
+}

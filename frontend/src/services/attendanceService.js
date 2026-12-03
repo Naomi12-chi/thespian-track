@@ -33,3 +33,11 @@ export function saveAttendance(productionId, rehearsalId, records) {
     body: JSON.stringify({ rehearsalId, records }),
   });
 }
+
+export function getMyUpcomingRehearsalsCount() {
+  return request(`/dashboard/upcoming-rehearsals-count`);
+}
+
+export function getMyAttendanceRate() {
+  return request(`/dashboard/attendance-rate`);
+}
