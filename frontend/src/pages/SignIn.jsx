@@ -11,6 +11,8 @@ export default function SignIn() {
         password: ""
     });
 
+    const [loading, setLoading] = useState(false);
+
     const navigate = useNavigate();
 
     const handleChange = (e) => {
@@ -22,6 +24,7 @@ export default function SignIn() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true);
 
         try {
             const response = await login(
@@ -36,6 +39,8 @@ export default function SignIn() {
 
         } catch (error) {
             alert(error.message);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -63,6 +68,7 @@ export default function SignIn() {
                         placeholder="Enter your email address"
                         required
                         onChange={handleChange}
+                        disabled={loading}
                     />
 
                     <label htmlFor="password">
@@ -77,11 +83,12 @@ export default function SignIn() {
                         placeholder="Enter your password"
                         required
                         onChange={handleChange}
+                        disabled={loading}
                     />
 
                     <div className="signin-options">
                         <label>
-                            <input type="checkbox" name="rememberMe" />
+                            <input type="checkbox" name="rememberMe" disabled={loading} />
                             Remember me
                         </label>
 
@@ -90,8 +97,15 @@ export default function SignIn() {
                         </Link>
                     </div>
 
-                    <button type="submit">
-                        Sign In
+                    <button type="submit" disabled={loading} className={loading ? "loading" : ""}>
+                        {loading ? (
+                            <>
+                                <span className="spinner" aria-hidden="true"></span>
+                                <span className="button-text">Signing in...</span>
+                            </>
+                        ) : (
+                            "Sign In"
+                        )}
                     </button>
 
                 </form>
