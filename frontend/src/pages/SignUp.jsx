@@ -14,6 +14,8 @@ export default function SignUp() {
         confirmPassword: ""
     });
 
+    const [loading, setLoading] = useState(false);
+
     const navigate = useNavigate();
 
     const handleChange = (e) => {
@@ -31,6 +33,8 @@ export default function SignUp() {
             return;
         }
 
+        setLoading(true);
+
         try {
             const newAccount = await createAccount(
                 formData.name,
@@ -44,6 +48,8 @@ export default function SignUp() {
             navigate("/dashboard");
         } catch (error) {
             alert(error.message);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -68,6 +74,7 @@ export default function SignUp() {
                         value={formData.name}
                         onChange={handleChange}
                         required
+                        disabled={loading}
                     />
 
                     <label htmlFor="email">Email Address</label>
@@ -79,6 +86,7 @@ export default function SignUp() {
                         value={formData.email}
                         onChange={handleChange}
                         required
+                        disabled={loading}
                     />
 
                     <label htmlFor="level">Academic Level</label>
@@ -88,6 +96,7 @@ export default function SignUp() {
                         value={formData.level}
                         onChange={handleChange}
                         required
+                        disabled={loading}
                     >
                         <option value="" disabled>
                             Select your academic level
@@ -107,6 +116,7 @@ export default function SignUp() {
                         value={formData.password}
                         onChange={handleChange}
                         required
+                        disabled={loading}
                     />
 
                     <label htmlFor="confirmPassword">Confirm Password</label>
@@ -118,10 +128,18 @@ export default function SignUp() {
                         value={formData.confirmPassword}
                         onChange={handleChange}
                         required
+                        disabled={loading}
                     />
 
-                    <button type="submit">
-                        Create Account
+                    <button type="submit" disabled={loading} className={loading ? "loading" : ""}>
+                        {loading ? (
+                            <>
+                                <span className="spinner" aria-hidden="true"></span>
+                                <span className="button-text">Creating account...</span>
+                            </>
+                        ) : (
+                            "Create Account"
+                        )}
                     </button>
 
                 </form>
