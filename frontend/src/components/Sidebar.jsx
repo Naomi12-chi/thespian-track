@@ -1,18 +1,9 @@
 import Logo from "../assets/thespianLogo.png";
 import { NavLink, useNavigate } from "react-router-dom";
-import { getCurrentUser, logout, isAuthenticated } from "../services/authService";
-import { useEffect, useState } from "react";
+import { logout } from "../services/authService";
 
-export default function Sidebar(props) {
-  const navItems = props.navItems;
+export default function Sidebar({ navItems, user }) {
   const navigate = useNavigate();
-  const [user, setUser] = useState(null);
-
-  useEffect(() => {
-    if (isAuthenticated()) {
-      getCurrentUser().then(setUser).catch(() => setUser(null));
-    }
-  }, []);
 
   const handleLogout = () => {
     logout();

@@ -9,7 +9,8 @@
   min-height: 100vh;
 }
 
-.dashboard {
+.dashboard,
+.dashboard-layout {
   display: flex;
   min-height: 100vh;
   background: var(--cream);
