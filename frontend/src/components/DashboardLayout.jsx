@@ -42,7 +42,7 @@ export default function DashboardLayout() {
   }, []);
 
   return (
-    <div className="dashboard-layout">
+    <div className="dashboard">
       <Sidebar navItems={navItems} user={user} />
       <main className="dashboard-main">
         <Outlet />
