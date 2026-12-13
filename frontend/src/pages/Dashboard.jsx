@@ -1,3 +1,4 @@
+
 import StatCard from "../components/StatCard";
 import FeaturedProduction from "../components/FeaturedProduction";
 import WelcomeHeader from "../components/WelcomeHeader";
@@ -7,10 +8,17 @@ import RecentActivities from "../components/RecentActivities";
 import ProductionImage from "../assets/Theatrical.png";
 
 import { useState, useEffect } from "react";
+
 import { getMyProductions } from "../services/productionService";
-import { getMyRehearsalCount, getMyUpcomingRehearsalsCount, getMyAttendanceRate } from "../services/rehearsalService";
+
+import {
+  getMyRehearsalCount,
+  getMyUpcomingRehearsalsCount,
+  getMyAttendanceRate,
+  getProductionRehearsals
+} from "../services/rehearsalService";
+
 import { getMyAnnouncements } from "../services/announcementService";
-import { getProductionRehearsals } from "../services/rehearsalService";
 
 export default function Dashboard() {
   const [productions, setProductions] = useState([]);
@@ -32,6 +40,7 @@ export default function Dashboard() {
   const [upcomingRehearsals, setUpcomingRehearsals] = useState([]);
   const [rehearsalsLoading, setRehearsalsLoading] = useState(true);
 
+  // FETCH PRODUCTIONS
   useEffect(() => {
     const fetchProductions = async () => {
       try {
@@ -47,6 +56,7 @@ export default function Dashboard() {
     fetchProductions();
   }, []);
 
+  // FETCH TOTAL REHEARSAL COUNT
   useEffect(() => {
     const fetchRehearsalCount = async () => {
       try {
@@ -62,6 +72,7 @@ export default function Dashboard() {
     fetchRehearsalCount();
   }, []);
 
+  // FETCH UPCOMING REHEARSAL COUNT
   useEffect(() => {
     const fetchUpcomingCount = async () => {
       try {
@@ -77,6 +88,7 @@ export default function Dashboard() {
     fetchUpcomingCount();
   }, []);
 
+  // FETCH ATTENDANCE RATE
   useEffect(() => {
     const fetchAttendanceRate = async () => {
       try {
@@ -92,10 +104,12 @@ export default function Dashboard() {
     fetchAttendanceRate();
   }, []);
 
+  // FETCH ANNOUNCEMENTS
   useEffect(() => {
     const fetchAnnouncements = async () => {
       try {
         const data = await getMyAnnouncements();
+
         setAnnouncements(
           data.announcements.map((announcement) => ({
             id: announcement._id,
@@ -116,30 +130,53 @@ export default function Dashboard() {
     fetchAnnouncements();
   }, []);
 
+  // FETCH UPCOMING REHEARSALS
   useEffect(() => {
     const fetchUpcomingRehearsals = async () => {
       if (productions.length === 0) {
         setRehearsalsLoading(false);
         return;
       }
+
       try {
-        // Fetch rehearsals for the first production (or all productions)
-        // For now, fetch from the first production
         const firstProduction = productions[0];
+
         const data = await getProductionRehearsals(firstProduction._id);
+
         const now = new Date();
+
         const upcoming = (data.rehearsals || [])
-          .filter((r) => new Date(r.startTime) >= now && r.status === "scheduled")
-          .sort((a, b) => new Date(a.startTime) - new Date(b.startTime))
+          .filter(
+            (r) =>
+              new Date(r.startTime) >= now &&
+              r.status === "scheduled"
+          )
+          .sort(
+            (a, b) =>
+              new Date(a.startTime) - new Date(b.startTime)
+          )
           .slice(0, 5);
+
         setUpcomingRehearsals(
           upcoming.map((r) => ({
             id: r._id,
             title: r.title,
             production: firstProduction.title,
-            date: new Date(r.startTime).toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
-            time: new Date(r.startTime).toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" }),
-            venue: r.venue,
+            date: new Date(r.startTime).toLocaleDateString(
+              "en-GB",
+              {
+                day: "numeric",
+                month: "short"
+              }
+            ),
+            time: new Date(r.startTime).toLocaleTimeString(
+              "en-GB",
+              {
+                hour: "numeric",
+                minute: "2-digit"
+              }
+            ),
+            venue: r.venue
           }))
         );
       } catch (error) {
@@ -152,6 +189,7 @@ export default function Dashboard() {
     fetchUpcomingRehearsals();
   }, [productions]);
 
+  // RECENT ACTIVITIES
   const activities = [
     {
       id: 1,
@@ -159,17 +197,21 @@ export default function Dashboard() {
       description: "Your theatre production workspace is ready.",
       user: "System",
       time: "Just now",
-      type: "info",
-    },
+      type: "info"
+    }
   ];
 
   const featuredProduction = productions[0];
 
   return (
-    <div className="dashboard">
+    <div className="dashboard-content">
+
+      {/* WELCOME HEADER */}
       <WelcomeHeader />
 
+      {/* STATISTICS CARDS */}
       <section className="stats-container">
+
         <StatCard
           number={
             loading
@@ -213,37 +255,67 @@ export default function Dashboard() {
           title="Attendance Rate"
           description="Your attendance across all rehearsals"
         />
+
       </section>
 
-      {loading ? (
-        <p>Loading productions...</p>
-      ) : error ? (
-        <p>{error}</p>
-      ) : featuredProduction ? (
-        <FeaturedProduction
-          status={featuredProduction.status || "planning"}
-          playTitle={featuredProduction.title}
-          playDescription={featuredProduction.description || "No description available."}
-          studentDirectorName="Not assigned"
-          totalNumber="0"
-          productionImage={ProductionImage}
-          progress={0}
-        />
-      ) : (
-        <p>No production is associated with this account.</p>
-      )}
+      {/* MAIN DASHBOARD CONTENT GRID */}
+      <section className="dashboard-overview-grid">
 
-      <section className="dashboard-bottom">
-        <UpcomingRehearsals rehearsals={upcomingRehearsals} />
+        {/* FEATURED PRODUCTION */}
+        <div className="dashboard-featured">
 
-        {announcementLoading ? (
-          <p>Loading announcements...</p>
-        ) : (
-          <RecentAnnouncements announcements={announcements} />
-        )}
+          {loading ? (
+            <p>Loading productions...</p>
+          ) : error ? (
+            <p>{error}</p>
+          ) : featuredProduction ? (
+            <FeaturedProduction
+              status={featuredProduction.status || "planning"}
+              playTitle={featuredProduction.title}
+              playDescription={
+                featuredProduction.description ||
+                "No description available."
+              }
+              studentDirectorName="Not assigned"
+              totalNumber="0"
+              productionImage={ProductionImage}
+              progress={0}
+            />
+          ) : (
+            <p>No production is associated with this account.</p>
+          )}
+
+        </div>
+
+        {/* RIGHT DASHBOARD COLUMN */}
+        <div className="dashboard-right-column">
+
+          {/* UPCOMING REHEARSALS AND ANNOUNCEMENTS */}
+          <div className="dashboard-bottom">
+
+            <UpcomingRehearsals
+              rehearsals={upcomingRehearsals}
+            />
+
+            {announcementLoading ? (
+              <p>Loading announcements...</p>
+            ) : (
+              <RecentAnnouncements
+                announcements={announcements}
+              />
+            )}
+
+          </div>
+
+          {/* RECENT ACTIVITIES */}
+          <RecentActivities
+            activities={activities}
+          />
+
+        </div>
+
       </section>
 
-      <RecentActivities activities={activities} />
     </div>
   );
 }
