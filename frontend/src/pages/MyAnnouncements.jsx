@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { getMyAnnouncements } from "../services/announcementService";
 import "../Announcements.css";
 
@@ -6,13 +7,14 @@ export default function MyAnnouncements() {
   const [announcements, setAnnouncements] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function loadAnnouncements() {
       try {
         setLoading(true);
         const data = await getMyAnnouncements();
-        setAnnouncements(data);
+        setAnnouncements(data.announcements || []);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -55,7 +57,12 @@ export default function MyAnnouncements() {
       ) : (
         <section className="announcements-list">
           {announcements.map((announcement) => (
-            <article key={announcement._id} className={`announcement-card ${announcement.pinned ? "pinned" : ""}`}>
+            <article
+              key={announcement._id}
+              className={`announcement-card ${announcement.pinned ? "pinned" : ""}`}
+              onClick={() => navigate(`/productions/${announcement.production?._id || announcement.production}/announcements/${announcement._id}`)}
+              style={{ cursor: "pointer" }}
+            >
               <div className="announcement-card-header">
                 <h3>{announcement.title}</h3>
                 {announcement.pinned && <span className="pinned-badge">Pinned</span>}

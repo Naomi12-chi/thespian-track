@@ -23,6 +23,10 @@ export function getMyAnnouncements() {
   return request(`/dashboard/announcements`);
 }
 
+export function getAnnouncementById(productionId, announcementId) {
+  return request(`/productions/${productionId}/announcements/${announcementId}`);
+}
+
 export function createAnnouncement(productionId, announcementData) {
   return request(`/productions/${productionId}/announcements`, {
     method: "POST",

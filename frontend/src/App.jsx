@@ -15,6 +15,7 @@ import Attendance from "./pages/Attendance";
 import Announcements from "./pages/Announcements";
 import MyAttendance from "./pages/MyAttendance";
 import MyAnnouncements from "./pages/MyAnnouncements";
+import AnnouncementDetail from "./pages/AnnouncementDetail";
 import ProductionMembers from "./pages/ProductionMembers";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
@@ -59,10 +60,14 @@ function App() {
                 path="/productions/:productionId/attendance"
                 element={<Attendance />}
               />
-              <Route
-                path="/productions/:productionId/announcements"
-                element={<Announcements />}
-              />
+            <Route
+              path="/productions/:productionId/announcements"
+              element={<Announcements />}
+            />
+            <Route
+              path="/productions/:productionId/announcements/:announcementId"
+              element={<AnnouncementDetail />}
+            />
               <Route path="/rehearsals" element={<Rehearsals />} />
               <Route path="/rehearsals/create" element={<CreateRehearsal />} />
               <Route path="/attendance" element={<MyAttendance />} />

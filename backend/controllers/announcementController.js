@@ -53,6 +53,18 @@ const deleteAnnouncement = asyncHandler(async (req, res) => {
     res.json({ message: "Announcement deleted" });
 });
 
+const getAnnouncementById = asyncHandler(async (req, res) => {
+    const announcement = await Announcement.findOne({
+        _id: req.params.announcementId,
+        production: req.production._id
+    })
+        .populate("createdBy", "name");
+
+    if (!announcement) return res.status(404).json({ message: "Announcement not found" });
+
+    res.json({ announcement });
+});
+
 const getMyAnnouncements = asyncHandler(async (req, res) => {
     const memberships = await ProductionMember.find({
         user: req.user._id
@@ -71,4 +83,4 @@ const getMyAnnouncements = asyncHandler(async (req, res) => {
     res.json({ announcements });
 });
 
-module.exports = { createAnnouncement, listAnnouncements, updateAnnouncement, deleteAnnouncement, getMyAnnouncements };
+module.exports = { createAnnouncement, listAnnouncements, updateAnnouncement, deleteAnnouncement, getAnnouncementById, getMyAnnouncements };

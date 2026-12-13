@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import {
   getProductionAnnouncements,
   createAnnouncement,
   updateAnnouncement,
   deleteAnnouncement,
+  getAnnouncementById,
 } from "../services/announcementService";
 import { getProductionById } from "../services/productionService";
 import "../Announcements.css";
@@ -24,18 +25,20 @@ function formatDate(value) {
 
 export default function Announcements() {
   const { productionId } = useParams();
+  const navigate = useNavigate();
   const [production, setProduction] = useState(null);
   const [myRole, setMyRole] = useState("");
   const [announcements, setAnnouncements] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const [showForm, setShowForm] = useState(false);
   const [editingAnnouncement, setEditingAnnouncement] = useState(null);
   const [formData, setFormData] = useState({ title: "", message: "", pinned: false });
 
-  const canManage = MANAGER_ROLES.includes(myRole);
+  const [canManage, setCanManage] = useState(false);
 
   useEffect(() => {
     async function loadPage() {
@@ -44,6 +47,7 @@ export default function Announcements() {
         const productionData = await getProductionById(productionId);
         setProduction(productionData.production);
         setMyRole(productionData.myRole || "");
+        setCanManage(MANAGER_ROLES.includes(productionData.myRole || ""));
         const data = await getProductionAnnouncements(productionId);
         setAnnouncements(data.announcements || []);
       } catch (err) {
@@ -89,6 +93,7 @@ export default function Announcements() {
       setError("Title and message are required.");
       return;
     }
+    setSubmitting(true);
     try {
       setError("");
       setMessage("");
@@ -108,6 +113,8 @@ export default function Announcements() {
       resetForm();
     } catch (err) {
       setError(err.message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -117,6 +124,10 @@ export default function Announcements() {
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
+  };
+
+  const viewAnnouncement = (announcementId) => {
+    navigate(`/productions/${productionId}/announcements/${announcementId}`);
   };
 
   if (loading) return <main className="announcements-page"><p>Loading announcements...</p></main>;
@@ -143,7 +154,7 @@ export default function Announcements() {
 
       {canManage && (
         <div className="announcements-actions">
-          <button type="button" className="create-announcement-btn" onClick={() => { resetForm(); setShowForm(true); }}>
+          <button type="button" className="create-announcement-btn" onClick={() => { resetForm(); setShowForm(true); }} disabled={submitting}>
             + Create Announcement
           </button>
         </div>
@@ -162,6 +173,7 @@ export default function Announcements() {
                 value={formData.title}
                 onChange={handleChange}
                 required
+                disabled={submitting}
               />
             </div>
             <div className="form-group">
@@ -173,6 +185,7 @@ export default function Announcements() {
                 onChange={handleChange}
                 rows="5"
                 required
+                disabled={submitting}
               />
             </div>
             <div className="form-group checkbox-group">
@@ -182,6 +195,7 @@ export default function Announcements() {
                   name="pinned"
                   checked={formData.pinned}
                   onChange={handleChange}
+                  disabled={submitting}
                 />
                 Pin this announcement
               </label>
@@ -189,11 +203,11 @@ export default function Announcements() {
             {error && <p className="form-error">{error}</p>}
             {message && <p className="form-success">{message}</p>}
             <div className="form-actions">
-              <button type="button" className="cancel-btn" onClick={resetForm}>
+              <button type="button" className="cancel-btn" onClick={resetForm} disabled={submitting}>
                 Cancel
               </button>
-              <button type="submit" className="submit-btn">
-                {editingAnnouncement ? "Update" : "Create"} Announcement
+              <button type="submit" className="submit-btn" disabled={submitting}>
+                {submitting ? "Saving..." : (editingAnnouncement ? "Update" : "Create")} Announcement
               </button>
             </div>
           </form>
@@ -208,7 +222,12 @@ export default function Announcements() {
           </div>
         ) : (
           announcements.map((announcement) => (
-            <article key={announcement._id} className={`announcement-card ${announcement.pinned ? "pinned" : ""}`}>
+            <article
+              key={announcement._id}
+              className={`announcement-card ${announcement.pinned ? "pinned" : ""}`}
+              onClick={() => viewAnnouncement(announcement._id)}
+              style={{ cursor: "pointer" }}
+            >
               <div className="announcement-card-header">
                 <h3>{announcement.title}</h3>
                 {announcement.pinned && <span className="pinned-badge">Pinned</span>}
@@ -220,8 +239,8 @@ export default function Announcements() {
               </div>
               {canManage && (
                 <div className="announcement-card-actions">
-                  <button type="button" className="edit-btn" onClick={() => handleEdit(announcement)}>Edit</button>
-                  <button type="button" className="delete-btn" onClick={() => handleDelete(announcement._id)}>Delete</button>
+                  <button type="button" className="edit-btn" onClick={(e) => { e.stopPropagation(); handleEdit(announcement); }}>Edit</button>
+                  <button type="button" className="delete-btn" onClick={(e) => { e.stopPropagation(); handleDelete(announcement._id); }}>Delete</button>
                 </div>
               )}
             </article>
