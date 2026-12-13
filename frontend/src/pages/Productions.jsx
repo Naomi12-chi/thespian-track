@@ -60,9 +60,11 @@ export default function Productions() {
                     </p>
                 </div>
 
-                <Link to="/productions/create" className="create-production-btn">
-                    <span>+</span> Create Production
-                </Link>
+                <div className="productions-header-actions">
+                    <Link to="/productions/create" className="create-production-btn">
+                        <span>+</span> Create Production
+                    </Link>
+                </div>
             </section>
 
             {/* LOADING AND ERROR STATES */}
