@@ -51,7 +51,6 @@
     max-width: 600px;
 }
 
-/* Header actions (create button) aligned to the right on desktop */
 .productions-header-actions {
     display: flex;
     align-items: center;
@@ -244,8 +243,8 @@
     box-shadow: 0 4px 16px rgba(53, 18, 31, 0.03);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     overflow: hidden;
-    height: 100%;
     box-sizing: border-box;
+    /* Height determined by content - no fixed/min height */
 }
 
 .production-card:hover {
@@ -255,19 +254,22 @@
 
 .production-card-image {
     width: 100%;
-    height: 160px;
+    height: auto;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
     background-color: #EFE8E3;
     border-bottom: 1px solid rgba(53, 18, 31, 0.06);
     display: block;
+    flex-shrink: 0;
 }
 
 .production-card-body {
     padding: 16px 18px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     box-sizing: border-box;
+    /* Removed flex: 1 to prevent stretching */
 }
 
 .production-card-top {
@@ -284,7 +286,6 @@
     font-weight: 700;
     letter-spacing: 1.2px;
     text-transform: uppercase;
-    margin-bottom: 2px;
 }
 
 .production-status {
@@ -339,8 +340,8 @@
 .production-details {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px 16px;
-    padding: 10px 0 0;
+    gap: 8px 14px;
+    padding: 8px 0 0;
     border-top: 1px solid #EEE8E3;
     margin-top: 6px;
 }
@@ -366,9 +367,9 @@
 }
 
 .production-card-footer {
-    padding: 10px 18px 16px;
-    margin-top: auto;
+    padding: 8px 18px 16px;
     box-sizing: border-box;
+    /* Removed margin-top: auto */
 }
 
 .view-production-btn {
@@ -419,9 +420,13 @@
 
 /* ==============================
    RESPONSIVENESS
+   Mobile: 320px - 480px
+   Tablet: 481px - 768px
+   Small laptop: 769px - 1024px
+   Desktop: 1025px+
 ================================= */
 
-/* Tablet: 769px - 1024px */
+/* Small laptops: 769px - 1024px */
 @media (min-width: 769px) and (max-width: 1024px) {
     .productions-page {
         padding: 32px 5%;
@@ -463,22 +468,136 @@
         width: 100%;
         margin-top: 12px;
     }
+
+    /* Desktop side-by-side card layout */
+    .production-card {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .production-card-image {
+        width: 30%;
+        max-width: 180px;
+        border-bottom: none;
+        border-right: 1px solid rgba(53, 18, 31, 0.06);
+    }
+
+    .production-card-body {
+        flex: 1;
+        padding: 18px;
+    }
+
+    .production-card-footer {
+        margin-top: 0;
+        padding-bottom: 18px;
+    }
 }
 
-/* Mobile: 320px - 768px */
-@media (max-width: 768px) {
+/* Desktop: 1025px and above */
+@media (min-width: 1025px) {
+    .production-card {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .production-card-image {
+        width: 28%;
+        max-width: 200px;
+        border-bottom: none;
+        border-right: 1px solid rgba(53, 18, 31, 0.06);
+    }
+
+    .production-card-body {
+        flex: 1;
+        padding: 20px;
+    }
+
+    .production-card-footer {
+        margin-top: 0;
+        padding-bottom: 20px;
+    }
+}
+
+/* Tablet: 481px - 768px */
+@media (min-width: 481px) and (max-width: 768px) {
     .productions-page {
-        padding: 24px 5%;
+        padding: 28px 5%;
+    }
+
+    .productions-header h1 {
+        font-size: 32px;
+    }
+
+    .production-summary {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 24px;
+    }
+
+    .production-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .production-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .production-search {
+        width: 100%;
+        max-width: none;
+    }
+
+    .production-filters {
+        width: 100%;
+    }
+
+    .productions-header-actions {
+        justify-content: flex-start;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    /* Side-by-side cards on tablet */
+    .production-card {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .production-card-image {
+        width: 32%;
+        max-width: 140px;
+        border-bottom: none;
+        border-right: 1px solid rgba(53, 18, 31, 0.06);
+    }
+
+    .production-card-body {
+        flex: 1;
+        padding: 16px;
+    }
+
+    .production-card-footer {
+        margin-top: 0;
+        padding-bottom: 16px;
+    }
+}
+
+/* Mobile: 320px - 480px */
+@media (max-width: 480px) {
+    .productions-page {
+        padding: 20px 4%;
         overflow-x: hidden;
     }
 
     .productions-header {
         gap: 14px;
-        margin-bottom: 28px;
+        margin-bottom: 24px;
     }
 
     .productions-header h1 {
-        font-size: 30px;
+        font-size: 26px;
     }
 
     .productions-header p {
@@ -543,13 +662,29 @@
         gap: 14px;
     }
 
+    /* Stacked card layout on mobile */
+    .production-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
     .production-card-image {
-        height: 140px;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        border-bottom: 1px solid rgba(53, 18, 31, 0.06);
+        border-right: none;
     }
 
     .production-card-body {
         padding: 14px 16px;
         gap: 8px;
+        flex: none;
+    }
+
+    .production-card-footer {
+        padding: 8px 16px 14px;
     }
 
     .production-card h3 {
@@ -578,10 +713,6 @@
         font-size: 11.5px;
     }
 
-    .production-card-footer {
-        padding: 8px 16px 14px;
-    }
-
     .view-production-btn {
         font-size: 11.5px;
         justify-content: center;
@@ -595,79 +726,5 @@
 
     .production-empty-state h3 {
         font-size: 22px;
-    }
-}
-
-/* Small mobile: 320px - 480px */
-@media (max-width: 480px) {
-    .productions-page {
-        padding: 20px 4%;
-    }
-
-    .productions-header h1 {
-        font-size: 26px;
-    }
-
-    .production-summary {
-        gap: 10px;
-        margin-bottom: 20px;
-    }
-
-    .summary-card {
-        padding: 14px 16px;
-    }
-
-    .summary-label {
-        font-size: 10px;
-    }
-
-    .summary-card h2 {
-        font-size: 24px;
-    }
-
-    .production-section-heading h2 {
-        font-size: 20px;
-    }
-
-    .production-search {
-        padding: 10px 12px;
-    }
-
-    .production-search span {
-        font-size: 18px;
-    }
-
-    .production-search input {
-        font-size: 12px;
-    }
-
-    .production-filters button {
-        padding: 7px 10px;
-        font-size: 10.5px;
-    }
-
-    .production-card-image {
-        height: 130px;
-    }
-
-    .production-card-body {
-        padding: 12px 14px;
-    }
-
-    .production-card h3 {
-        font-size: 17px;
-    }
-
-    .production-description {
-        font-size: 11px;
-    }
-
-    .production-details strong {
-        font-size: 11px;
-    }
-
-    .view-production-btn {
-        font-size: 11px;
-        padding: 8px 12px;
     }
 }
