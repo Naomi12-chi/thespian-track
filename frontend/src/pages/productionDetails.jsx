@@ -1,6 +1,14 @@
 
 import { useParams, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
+import {
+    UsersRound,
+    CalendarDays,
+    ClipboardCheck,
+    Megaphone,
+    ArrowRight,
+} from "lucide-react";
+
 import { getProductionById } from "../services/productionService";
 import "../productionDetails.css";
 
@@ -30,156 +38,220 @@ function ProductionDetails() {
     }, [productionId]);
 
     if (loading) {
-        return <p className="production-loading">Loading production...</p>;
+        return <p className="pd-message">Loading production...</p>;
     }
 
     if (error) {
-        return <p className="production-error">{error}</p>;
+        return <p className="pd-message pd-error">{error}</p>;
     }
 
     if (!production) {
-        return <p className="production-empty">Production not found.</p>;
+        return <p className="pd-message">Production not found.</p>;
     }
 
     const navigationCards = [
         {
             title: "Cast & Crew",
             description: "View production members and their assigned roles.",
-            icon: "♟",
+            icon: UsersRound,
             path: `/productions/${productionId}/members`,
         },
         {
             title: "Rehearsals",
             description: "View rehearsal schedules and manage sessions.",
-            icon: "◷",
+            icon: CalendarDays,
             path: `/productions/${productionId}/rehearsals`,
         },
         {
             title: "Attendance",
             description: "View attendance records and participation history.",
-            icon: "✓",
+            icon: ClipboardCheck,
             path: `/productions/${productionId}/attendance`,
         },
         {
             title: "Announcements",
             description: "Stay updated with important production information.",
-            icon: "📢",
+            icon: Megaphone,
             path: `/productions/${productionId}/announcements`,
         },
     ];
 
+    const status = (production.status || "upcoming").toLowerCase();
+
     return (
-        <main className="production-details">
+        <main className="pd-page">
 
-            {/* Breadcrumb */}
-            <div className="production-breadcrumb">
+            {/* BREADCRUMB */}
+            <nav className="pd-breadcrumb" aria-label="Breadcrumb">
                 <Link to="/productions">Productions</Link>
-                <span>/</span>
-                <span>{production.title}</span>
-            </div>
+                <span className="pd-breadcrumb-divider">/</span>
+                <span className="pd-breadcrumb-current">
+                    {production.title}
+                </span>
+            </nav>
 
-            {/* Production Header */}
-            <section className="production-header">
+            {/* PRODUCTION HERO */}
+            <section className="pd-hero">
 
-                <div className="production-header-top">
-                    {production.coverImage && (
-                        <img
-                            src={production.coverImage}
-                            alt={production.title}
-                            className="production-cover"
-                        />
-                    )}
-                    <div className="production-header-info">
-                        <h1>{production.title}</h1>
+                {/* IMAGE */}
+                <ProductionCover
+                    image={production.coverImage}
+                    title={production.title}
+                />
 
-                        <p className="production-description">
-                            {production.description || "No production description available."}
-                        </p>
+                {/* PRODUCTION INFORMATION */}
+                <div className="pd-hero-content">
 
-                        <span className={`production-status ${(production.status || "upcoming").toLowerCase()}`}>
+                    <span className="pd-eyebrow">
+                        THEATRE PRODUCTION
+                    </span>
+
+                    <h1>{production.title}</h1>
+
+                    <p className="pd-author">
+                        {production.author ||
+                            production.playwright ||
+                            "Author not specified"}
+                    </p>
+
+                    <p className="pd-description">
+                        {production.description ||
+                            "No production description available."}
+                    </p>
+
+                    <div className="pd-status-row">
+                        <span className={`pd-status ${status}`}>
                             {production.status || "Upcoming"}
                         </span>
                     </div>
-                </div>
 
-                {/* Production Information */}
-                <div className="production-meta">
+                    {/* METADATA */}
+                    <div className="pd-meta">
 
-                    <div className="production-meta-item">
-                        <span className="production-meta-label">Level</span>
-                        <span className="production-meta-value">
-                            {production.level || "Not specified"}
-                        </span>
+                        <div className="pd-meta-item">
+                            <span className="pd-meta-label">Level</span>
+                            <strong className="pd-meta-value">
+                                {production.level || "Not specified"}
+                            </strong>
+                        </div>
+
+                        <div className="pd-meta-item">
+                            <span className="pd-meta-label">
+                                Academic Session
+                            </span>
+                            <strong className="pd-meta-value">
+                                {production.academicSession || "Not specified"}
+                            </strong>
+                        </div>
+
+                        <div className="pd-meta-item">
+                            <span className="pd-meta-label">Start Date</span>
+                            <strong className="pd-meta-value">
+                                {production.startDate
+                                    ? new Date(
+                                          production.startDate
+                                      ).toLocaleDateString()
+                                    : "Not set"}
+                            </strong>
+                        </div>
+
+                        <div className="pd-meta-item">
+                            <span className="pd-meta-label">End Date</span>
+                            <strong className="pd-meta-value">
+                                {production.endDate
+                                    ? new Date(
+                                          production.endDate
+                                      ).toLocaleDateString()
+                                    : "Not set"}
+                            </strong>
+                        </div>
+
+                        <div className="pd-meta-item pd-role-item">
+                            <span className="pd-meta-label">My Role</span>
+                            <span className="pd-role-badge">
+                                {myRole || "Lecturer / Administrator"}
+                            </span>
+                        </div>
+
                     </div>
-
-                    <div className="production-meta-item">
-                        <span className="production-meta-label">Academic Session</span>
-                        <span className="production-meta-value">
-                            {production.academicSession || "Not specified"}
-                        </span>
-                    </div>
-
-                    <div className="production-meta-item">
-                        <span className="production-meta-label">Start Date</span>
-                        <span className="production-meta-value">
-                            {production.startDate
-                                ? new Date(production.startDate).toLocaleDateString()
-                                : "Not set"}
-                        </span>
-                    </div>
-
-                    <div className="production-meta-item">
-                        <span className="production-meta-label">End Date</span>
-                        <span className="production-meta-value">
-                            {production.endDate
-                                ? new Date(production.endDate).toLocaleDateString()
-                                : "Not set"}
-                        </span>
-                    </div>
-
-                    <div className="production-meta-item">
-                        <span className="production-meta-label">My Role</span>
-                        <span className="production-meta-value">
-                            {myRole || "Lecturer / Administrator"}
-                        </span>
-                    </div>
-
                 </div>
             </section>
 
-            {/* Production Navigation */}
-            <section className="production-section">
+            {/* PRODUCTION WORKSPACE */}
+            <section className="pd-workspace">
 
-                <div className="production-section-heading">
-                    <h2>Production Workspace</h2>
-                    <p>Manage and explore the different areas of this production.</p>
+                <div className="pd-section-heading">
+                    <div>
+                        <span className="pd-eyebrow">
+                            YOUR PRODUCTION
+                        </span>
+
+                        <h2>Production Workspace</h2>
+
+                        <p>
+                            Manage and explore the different areas of this
+                            production.
+                        </p>
+                    </div>
                 </div>
 
-                <div className="production-navigation">
+                <div className="pd-navigation">
 
-                    {navigationCards.map((card) => (
-                        <Link
-                            to={card.path}
-                            className="production-nav-card"
-                            key={card.title}
-                        >
-                            <div className="production-nav-icon">
-                                {card.icon}
-                            </div>
+                    {navigationCards.map((card) => {
+                        const Icon = card.icon;
 
-                            <div className="production-nav-content">
-                                <h3>{card.title}</h3>
-                                <p>{card.description}</p>
-                            </div>
+                        return (
+                            <Link
+                                to={card.path}
+                                className="pd-nav-card"
+                                key={card.title}
+                            >
+                                <div className="pd-nav-icon">
+                                    <Icon size={21} strokeWidth={1.8} />
+                                </div>
 
-                            <span className="production-nav-arrow">→</span>
-                        </Link>
-                    ))}
+                                <div className="pd-nav-content">
+                                    <h3>{card.title}</h3>
+                                    <p>{card.description}</p>
+                                </div>
+
+                                <ArrowRight
+                                    className="pd-nav-arrow"
+                                    size={19}
+                                    strokeWidth={1.8}
+                                />
+                            </Link>
+                        );
+                    })}
 
                 </div>
             </section>
 
         </main>
+    );
+}
+
+/* Separate component so a failed image can show a fallback */
+function ProductionCover({ image, title }) {
+    const [imageFailed, setImageFailed] = useState(false);
+
+    return (
+        <div className="pd-cover">
+            {image && !imageFailed ? (
+                <img
+                    src={image}
+                    alt={title || "Theatre production"}
+                    onError={() => setImageFailed(true)}
+                />
+            ) : (
+                <div className="pd-cover-placeholder">
+                    <span className="pd-mask-icon" aria-hidden="true">
+                        🎭
+                    </span>
+                    <span>THESPIAN TRACK</span>
+                </div>
+            )}
+        </div>
     );
 }
 
