@@ -1,8 +1,36 @@
 const mongoose = require("mongoose");
+const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
 const Production = require("../models/Production");
 const ProductionMember = require("../models/ProductionMember");
 const User = require("../models/User");
 const asyncHandler = require("../utils/asyncHandler");
+
+const uploadsDir = path.join(__dirname, "../uploads");
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, uploadsDir),
+  filename: (req, file, cb) => {
+    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
+    cb(null, "production-" + uniqueSuffix + path.extname(file.originalname));
+  },
+});
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const allowed = /jpeg|jpg|png|gif|webp/;
+    const ext = allowed.test(path.extname(file.originalname).toLowerCase());
+    const mime = allowed.test(file.mimetype);
+    if (ext && mime) cb(null, true);
+    else cb(new Error("Only image files (jpeg, jpg, png, gif, webp) are allowed"));
+  },
+});
 
 const createProduction = asyncHandler(async (req, res) => {
   const { title, description, level, academicSession, startDate, endDate } =
@@ -12,6 +40,8 @@ const createProduction = asyncHandler(async (req, res) => {
     return res.status(400).json({ message: "Title and level are required" });
   }
 
+  const coverImage = req.file ? `/uploads/${req.file.filename}` : "";
+
   const production = await Production.create({
     title,
     description,
@@ -19,10 +49,10 @@ const createProduction = asyncHandler(async (req, res) => {
     academicSession,
     startDate,
     endDate,
+    coverImage,
     createdBy: req.user._id,
   });
 
-  // Creator becomes admin only within this production.
   await ProductionMember.create({
     production: production._id,
     user: req.user._id,
@@ -41,17 +71,16 @@ const getMyProductions = asyncHandler(async (req, res) => {
   }
 
   const memberships = await ProductionMember.find({ user: req.user._id })
-
     .populate("production")
     .sort({ createdAt: -1 });
 
-    if (memberships.length === 0) {
+  if (memberships.length === 0) {
     return res.status(200).json({
-        message: "No production is associated with this account.",
-        productions: []
+      message: "No production is associated with this account.",
+      productions: []
     });
-}
-   
+  }
+
   res.json({
     productions: memberships.map((item) => ({
       ...item.production.toObject(),
@@ -97,12 +126,25 @@ const updateProduction = asyncHandler(async (req, res) => {
     if (req.body[field] !== undefined) req.production[field] = req.body[field];
   });
 
+  if (req.file) {
+    if (req.production.coverImage) {
+      const oldPath = path.join(__dirname, "..", req.production.coverImage);
+      if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath);
+    }
+    req.production.coverImage = `/uploads/${req.file.filename}`;
+  }
+
   await req.production.save();
   res.json({ message: "Production updated", production: req.production });
 });
 
 const deleteProduction = asyncHandler(async (req, res) => {
   const productionId = req.production._id;
+
+  if (req.production.coverImage) {
+    const imgPath = path.join(__dirname, "..", req.production.coverImage);
+    if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath);
+  }
 
   await Promise.all([
     ProductionMember.deleteMany({ production: productionId }),
@@ -203,4 +245,5 @@ module.exports = {
   listMembers,
   updateMemberRole,
   removeMember,
+  upload,
 };

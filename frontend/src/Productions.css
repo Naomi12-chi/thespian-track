@@ -208,23 +208,31 @@
 .production-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    gap: 24px;
 }
 
 .production-card {
     display: flex;
     flex-direction: column;
     background-color: #FFFFFF;
-    padding: 25px;
     border: 1px solid rgba(53, 18, 31, 0.09);
-    border-radius: 7px;
+    border-radius: 10px;
     box-shadow: 0 5px 20px rgba(53, 18, 31, 0.035);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
 }
 
 .production-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(53, 18, 31, 0.09);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(53, 18, 31, 0.1);
+}
+
+.production-card-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background-color: #EFE8E3;
+    border-bottom: 1px solid rgba(53, 18, 31, 0.06);
 }
 
 .production-card-top {
@@ -232,7 +240,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 22px;
+    padding: 18px 22px;
 }
 
 .production-category {
@@ -240,23 +248,25 @@
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1.3px;
+    text-transform: uppercase;
 }
 
 .production-status {
-    padding: 6px 10px;
+    padding: 6px 12px;
     border-radius: 20px;
     font-size: 10px;
     font-weight: 600;
+    text-transform: capitalize;
 }
 
-.production-status.ongoing {
+.production-status.planning {
+    background-color: #F5EFE6;
+    color: #92702E;
+}
+
+.production-status.active {
     background-color: #E9F2E8;
     color: #426B42;
-}
-
-.production-status.upcoming {
-    background-color: #F8EEDC;
-    color: #92702E;
 }
 
 .production-status.completed {
@@ -264,44 +274,59 @@
     color: #70475D;
 }
 
+.production-status.archived {
+    background-color: #E8E8E8;
+    color: #766B6E;
+}
+
+.production-card-body {
+    padding: 20px 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
 .production-card h3 {
     font-family: "Cormorant Garamond", serif;
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 700;
     color: #35121F;
     line-height: 1.3;
-    margin-bottom: 12px;
+    margin: 0 0 10px;
 }
 
 .production-description {
     color: #766B6E;
-    font-size: 12px;
-    line-height: 1.8;
-    margin-bottom: 25px;
-    min-height: 65px;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    flex: 1;
 }
 
-/* PRODUCTION DETAILS */
+.production-card-footer {
+    padding: 0 22px 22px;
+    margin-top: auto;
+}
 
 .production-details {
     display: flex;
     justify-content: space-between;
     gap: 15px;
-    padding: 18px 0;
+    padding: 14px 0;
     border-top: 1px solid #EEE8E3;
-    border-bottom: 1px solid #EEE8E3;
-    margin-top: auto;
 }
 
 .production-details div {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 5px;
 }
 
 .production-details span {
     font-size: 10px;
     color: #A09591;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .production-details strong {
@@ -310,13 +335,11 @@
     color: #35121F;
 }
 
-/* VIEW PRODUCTION */
-
 .view-production-btn {
-    display: flex;
-    justify-content: space-between;
+    display: inline-flex;
     align-items: center;
-    margin-top: 20px;
+    gap: 6px;
+    margin-top: 18px;
     color: #9B7840;
     font-size: 12px;
     font-weight: 700;
@@ -325,7 +348,7 @@
 }
 
 .view-production-btn span {
-    font-size: 19px;
+    font-size: 16px;
 }
 
 .view-production-btn:hover {
@@ -338,16 +361,16 @@
 
 .production-empty-state {
     grid-column: 1 / -1;
-    padding: 65px 20px;
+    padding: 70px 24px;
     background-color: #FFFFFF;
     border: 1px dashed #D6C9C2;
-    border-radius: 7px;
+    border-radius: 10px;
     text-align: center;
 }
 
 .production-empty-state h3 {
     font-family: "Cormorant Garamond", serif;
-    font-size: 27px;
+    font-size: 28px;
     color: #35121F;
     margin-bottom: 8px;
 }

@@ -32,6 +32,10 @@ const productionSchema = new mongoose.Schema(
     },
     startDate: Date,
     endDate: Date,
+    coverImage: {
+      type: String,
+      default: "",
+    },
   },
   { timestamps: true },
 );

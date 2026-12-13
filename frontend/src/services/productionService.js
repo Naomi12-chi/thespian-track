@@ -2,13 +2,13 @@ import api from "./api";
 
 async function request(path, options = {}) {
   const token = localStorage.getItem("token");
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    ...(options.headers || {}),
+  };
   const response = await fetch(`${api}${path}`, {
     ...options,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-      ...(options.headers || {}),
-    },
+    headers,
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data.message || "Production request failed");
@@ -25,16 +25,39 @@ export async function getProductionById(productionId) {
 }
 
 export async function createProduction(productionData) {
+  const formData = new FormData();
+  formData.append("title", productionData.title);
+  formData.append("description", productionData.description);
+  formData.append("level", productionData.level);
+  formData.append("academicSession", productionData.academicSession);
+  formData.append("startDate", productionData.startDate);
+  formData.append("endDate", productionData.endDate);
+  if (productionData.coverImage) {
+    formData.append("coverImage", productionData.coverImage);
+  }
+
   return request(`/productions`, {
     method: "POST",
-    body: JSON.stringify(productionData),
+    body: formData,
   });
 }
 
 export async function updateProduction(productionId, productionData) {
+  const formData = new FormData();
+  if (productionData.title !== undefined) formData.append("title", productionData.title);
+  if (productionData.description !== undefined) formData.append("description", productionData.description);
+  if (productionData.level !== undefined) formData.append("level", productionData.level);
+  if (productionData.academicSession !== undefined) formData.append("academicSession", productionData.academicSession);
+  if (productionData.startDate !== undefined) formData.append("startDate", productionData.startDate);
+  if (productionData.endDate !== undefined) formData.append("endDate", productionData.endDate);
+  if (productionData.status !== undefined) formData.append("status", productionData.status);
+  if (productionData.coverImage) {
+    formData.append("coverImage", productionData.coverImage);
+  }
+
   return request(`/productions/${productionId}`, {
     method: "PATCH",
-    body: JSON.stringify(productionData),
+    body: formData,
   });
 }
 
@@ -53,6 +76,9 @@ export async function addProductionMember(productionId, memberData) {
   return request(`/productions/${productionId}/members`, {
     method: "POST",
     body: JSON.stringify(memberData),
+    headers: {
+      "Content-Type": "application/json",
+    },
   });
 }
 
@@ -60,6 +86,9 @@ export async function updateMemberRole(productionId, memberId, role) {
   return request(`/productions/${productionId}/members/${memberId}`, {
     method: "PATCH",
     body: JSON.stringify({ role }),
+    headers: {
+      "Content-Type": "application/json",
+    },
   });
 }
 

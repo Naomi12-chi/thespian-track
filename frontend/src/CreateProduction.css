@@ -177,6 +177,62 @@
     color: #766B6E;
 }
 
+/* IMAGE UPLOAD */
+
+.image-upload {
+    margin-top: 8px;
+}
+
+.image-upload input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px dashed #DED5D1;
+    border-radius: 5px;
+    background-color: #FFFEFC;
+    color: #35121F;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.image-upload input[type="file"]:hover {
+    border-color: #C5A15A;
+}
+
+.image-preview {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.image-preview img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #DED5D1;
+    background-color: #FFFEFC;
+}
+
+.remove-image {
+    padding: 8px 14px;
+    background-color: #FCEDEC;
+    color: #A33C35;
+    border: 1px solid #FADBD8;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.remove-image:hover {
+    background-color: #A33C35;
+    color: #FFFFFF;
+}
+
 /* =================================
    ERROR MESSAGE
 ================================= */

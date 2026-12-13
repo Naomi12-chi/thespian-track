@@ -153,6 +153,13 @@ export default function Productions() {
                                     className="production-card"
                                     key={production._id}
                                 >
+                                    {production.coverImage && (
+                                        <img
+                                            src={production.coverImage}
+                                            alt={production.title}
+                                            className="production-card-image"
+                                        />
+                                    )}
                                     <div className="production-card-top">
                                         <span className="production-category">
                                             THEATRE PRODUCTION

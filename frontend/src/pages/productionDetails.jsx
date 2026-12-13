@@ -82,17 +82,24 @@ function ProductionDetails() {
             <section className="production-header">
 
                 <div className="production-header-top">
-                    <div>
+                    {production.coverImage && (
+                        <img
+                            src={production.coverImage}
+                            alt={production.title}
+                            className="production-cover"
+                        />
+                    )}
+                    <div className="production-header-info">
                         <h1>{production.title}</h1>
 
                         <p className="production-description">
                             {production.description || "No production description available."}
                         </p>
-                    </div>
 
-                    <span className={`production-status ${(production.status || "upcoming").toLowerCase()}`}>
-                        {production.status || "Upcoming"}
-                    </span>
+                        <span className={`production-status ${(production.status || "upcoming").toLowerCase()}`}>
+                            {production.status || "Upcoming"}
+                        </span>
+                    </div>
                 </div>
 
                 {/* Production Information */}

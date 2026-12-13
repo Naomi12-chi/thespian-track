@@ -5,11 +5,11 @@ const controller = require("../controllers/productionController");
 
 router.use(verifyToken);
 
-router.post("/", controller.createProduction);
+router.post("/", controller.upload.single("coverImage"), controller.createProduction);
 router.get("/my", controller.getMyProductions);
 router.get("/:productionId", controller.getProduction);
 
-router.patch("/:productionId", checkProductionRole("admin"), controller.updateProduction);
+router.patch("/:productionId", checkProductionRole("admin"), controller.upload.single("coverImage"), controller.updateProduction);
 router.delete("/:productionId", checkProductionRole("admin"), controller.deleteProduction);
 
 router.post("/:productionId/members", checkProductionRole("admin"), controller.addMember);

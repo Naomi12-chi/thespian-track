@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createProduction } from "../services/productionService";
 import "../CreateProduction.css";
@@ -14,8 +14,10 @@ export default function CreateProduction() {
     academicSession: "",
     startDate: "",
     endDate: "",
+    coverImage: null,
   });
 
+  const [imagePreview, setImagePreview] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -26,6 +28,23 @@ export default function CreateProduction() {
       ...prevData,
       [name]: value,
     }));
+  };
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setFormData((prev) => ({ ...prev, coverImage: file }));
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const removeImage = () => {
+    setFormData((prev) => ({ ...prev, coverImage: null }));
+    setImagePreview(null);
   };
 
   const handleSubmit = async (e) => {
@@ -108,6 +127,27 @@ export default function CreateProduction() {
               value={formData.description}
               onChange={handleChange}
             />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="coverImage">Production Cover Image</label>
+            <div className="image-upload">
+              <input
+                type="file"
+                id="coverImage"
+                name="coverImage"
+                accept="image/*"
+                onChange={handleImageChange}
+              />
+              {imagePreview && (
+                <div className="image-preview">
+                  <img src={imagePreview} alt="Preview" />
+                  <button type="button" className="remove-image" onClick={removeImage}>
+                    Remove
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="form-section-heading subsection-heading">
