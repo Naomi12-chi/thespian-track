@@ -6,6 +6,85 @@ import { getMyProductions } from "../services/productionService";
 
 const filters = ["All", "Planning", "Active", "Completed", "Archived"];
 
+function ProductionCard({ production, getStatusLabel }) {
+    const [imageFailed, setImageFailed] = useState(false);
+
+    const status = production.status?.toLowerCase() || "planning";
+
+    return (
+        <article className="production-card">
+            {/* IMAGE AND STATUS */}
+            <div className="production-card-media">
+                {production.coverImage && !imageFailed ? (
+                    <img
+                        src={production.coverImage}
+                        alt={production.title || "Theatre production"}
+                        className="production-card-image"
+                        onError={() => setImageFailed(true)}
+                    />
+                ) : (
+                    <div className="production-image-placeholder">
+                        <span className="theatre-mask-icon" aria-hidden="true">
+                            🎭
+                        </span>
+                        <span className="placeholder-text">
+                            THESPIAN TRACK
+                        </span>
+                    </div>
+                )}
+
+                <span className={`production-status ${status}`}>
+                    {getStatusLabel(production.status || "Planning")}
+                </span>
+            </div>
+
+            {/* CARD CONTENT */}
+            <div className="production-card-body">
+                <span className="production-category">
+                    THEATRE PRODUCTION
+                </span>
+
+                <h3 title={production.title}>
+                    {production.title || "Untitled Production"}
+                </h3>
+
+                <p className="production-author">
+                    {production.playwright ||
+                        production.author ||
+                        "Playwright not specified"}
+                </p>
+
+                <p className="production-description">
+                    {production.description || "No production description available."}
+                </p>
+
+                <div className="production-details">
+                    <div>
+                        <span>Level</span>
+                        <strong>{production.level || "Not specified"}</strong>
+                    </div>
+
+                    <div>
+                        <span>Academic Session</span>
+                        <strong>
+                            {production.academicSession || "Not specified"}
+                        </strong>
+                    </div>
+                </div>
+
+                <div className="production-card-footer">
+                    <Link
+                        to={`/productions/${production._id}`}
+                        className="view-production-btn"
+                    >
+                        View Production <span>→</span>
+                    </Link>
+                </div>
+            </div>
+        </article>
+    );
+}
+
 export default function Productions() {
     const [activeFilter, setActiveFilter] = useState("All");
     const [searchTerm, setSearchTerm] = useState("");
@@ -14,7 +93,7 @@ export default function Productions() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-        useEffect(() => {
+    useEffect(() => {
         const fetchProductions = async () => {
             try {
                 const data = await getMyProductions();
@@ -30,12 +109,11 @@ export default function Productions() {
     }, []);
 
     const filteredProductions = productions.filter((production) => {
-        console.log("Production ID:", production._id);
         const matchesFilter =
             activeFilter === "All" ||
             production.status?.toLowerCase() === activeFilter.toLowerCase();
 
-        const matchesSearch = production.title
+        const matchesSearch = (production.title || "")
             .toLowerCase()
             .includes(searchTerm.toLowerCase());
 
@@ -43,7 +121,9 @@ export default function Productions() {
     });
 
     const getStatusLabel = (status) => {
-        return status?.charAt(0).toUpperCase() + status?.slice(1);
+        if (!status) return "Planning";
+
+        return status.charAt(0).toUpperCase() + status.slice(1);
     };
 
     return (
@@ -61,7 +141,10 @@ export default function Productions() {
                 </div>
 
                 <div className="productions-header-actions">
-                    <Link to="/productions/create" className="create-production-btn">
+                    <Link
+                        to="/productions/create"
+                        className="create-production-btn"
+                    >
                         <span>+</span> Create Production
                     </Link>
                 </div>
@@ -69,15 +152,19 @@ export default function Productions() {
 
             {/* LOADING AND ERROR STATES */}
             {loading ? (
-                <p>Loading productions...</p>
+                <p className="productions-message">Loading productions...</p>
             ) : error ? (
-                <p>{error}</p>
+                <p className="productions-message productions-error">
+                    {error}
+                </p>
             ) : (
                 <>
                     {/* PRODUCTION SUMMARY */}
                     <section className="production-summary">
                         <div className="summary-card">
-                            <span className="summary-label">Total Productions</span>
+                            <span className="summary-label">
+                                Total Productions
+                            </span>
                             <h2>{productions.length}</h2>
                         </div>
 
@@ -85,7 +172,8 @@ export default function Productions() {
                             <span className="summary-label">Planning</span>
                             <h2>
                                 {productions.filter(
-                                    (production) => production.status?.toLowerCase() === "planning"
+                                    (production) =>
+                                        production.status?.toLowerCase() === "planning"
                                 ).length}
                             </h2>
                         </div>
@@ -94,16 +182,18 @@ export default function Productions() {
                             <span className="summary-label">Active</span>
                             <h2>
                                 {productions.filter(
-                                    (production) => production.status?.toLowerCase() === "active"
+                                    (production) =>
+                                        production.status?.toLowerCase() === "active"
                                 ).length}
                             </h2>
                         </div>
-                        
+
                         <div className="summary-card">
                             <span className="summary-label">Completed</span>
                             <h2>
                                 {productions.filter(
-                                    (production) => production.status?.toLowerCase() === "completed"
+                                    (production) =>
+                                        production.status?.toLowerCase() === "completed"
                                 ).length}
                             </h2>
                         </div>
@@ -114,7 +204,9 @@ export default function Productions() {
                         <div className="production-section-heading">
                             <div>
                                 <h2>All Productions</h2>
-                                <p>Explore the theatre productions available.</p>
+                                <p>
+                                    Explore the theatre productions available.
+                                </p>
                             </div>
                         </div>
 
@@ -125,17 +217,24 @@ export default function Productions() {
                                     type="text"
                                     placeholder="Search productions..."
                                     value={searchTerm}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    onChange={(e) =>
+                                        setSearchTerm(e.target.value)
+                                    }
                                 />
                             </div>
 
-                            <div className="production-filters">
+                            <div
+                                className="production-filters"
+                                aria-label="Filter productions by status"
+                            >
                                 {filters.map((filter) => (
                                     <button
+                                        type="button"
                                         key={filter}
                                         className={
                                             activeFilter === filter ? "active" : ""
                                         }
+                                        aria-pressed={activeFilter === filter}
                                         onClick={() => setActiveFilter(filter)}
                                     >
                                         {filter}
@@ -149,57 +248,11 @@ export default function Productions() {
                     <section className="production-grid">
                         {filteredProductions.length > 0 ? (
                             filteredProductions.map((production) => (
-                                
-                               
-                                <article
-                                    className="production-card"
+                                <ProductionCard
                                     key={production._id}
-                                >
-                                    {production.coverImage && (
-                                        <img
-                                            src={production.coverImage}
-                                            alt={production.title}
-                                            className="production-card-image"
-                                        />
-                                    )}
-                                    <div className="production-card-top">
-                                        <span className="production-category">
-                                            THEATRE PRODUCTION
-                                        </span>
-
-                                        <span
-                                            className={`production-status ${production.status?.toLowerCase()}`}
-                                        >
-                                            {getStatusLabel(production.status)}
-                                        </span>
-                                    </div>
-
-                                    <h3>{production.title}</h3>
-
-                                    <p className="production-description">
-                                        {production.description}
-                                    </p>
-
-                                    <div className="production-details">
-                                        <div>
-                                            <span>Level</span>
-                                            <strong>{production.level}</strong>
-                                        </div>
-
-                                        <div>
-                                            <span>Academic Session</span>
-                                            <strong>{production.academicSession || "Not specified"}</strong>
-                                        </div>
-                                    </div>
-
-                                    <Link
-                                        to={`/productions/${production._id}`}
-                                        className="view-production-btn"
-                                    >
-                                        View Production <span>→</span>
-                                    </Link>
-                                </article>
-                                
+                                    production={production}
+                                    getStatusLabel={getStatusLabel}
+                                />
                             ))
                         ) : (
                             <div className="production-empty-state">

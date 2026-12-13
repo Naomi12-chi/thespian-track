@@ -5,12 +5,28 @@
 
 .productions-page {
     min-height: 100vh;
+    width: 100%;
     padding: 40px 7%;
     background-color: #F8F3EA;
     font-family: "DM Sans", sans-serif;
     color: #35121F;
-    overflow-x: hidden;
     box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.productions-page *,
+.productions-page *::before,
+.productions-page *::after {
+    box-sizing: border-box;
+}
+
+.productions-message {
+    color: #766B6E;
+    font-size: 14px;
+}
+
+.productions-error {
+    color: #9B3030;
 }
 
 /* ==============================
@@ -96,12 +112,13 @@
 
 .production-summary {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 32px;
 }
 
 .summary-card {
+    min-width: 0;
     background-color: #FFFFFF;
     padding: 20px 22px;
     border: 1px solid rgba(53, 18, 31, 0.08);
@@ -160,6 +177,7 @@
     gap: 16px;
     margin-bottom: 24px;
     flex-wrap: wrap;
+    min-width: 0;
 }
 
 .production-search {
@@ -168,6 +186,7 @@
     gap: 10px;
     width: 100%;
     max-width: 320px;
+    min-width: 0;
     padding: 11px 14px;
     background-color: #FFFFFF;
     border: 1px solid #DED5D1;
@@ -177,10 +196,12 @@
 .production-search span {
     font-size: 20px;
     color: #9B7840;
+    flex-shrink: 0;
 }
 
 .production-search input {
     width: 100%;
+    min-width: 0;
     border: none;
     outline: none;
     background: transparent;
@@ -196,11 +217,14 @@
 .production-filters {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
     flex: 1;
+    min-width: 0;
 }
 
 .production-filters button {
+    flex-shrink: 0;
     padding: 9px 14px;
     border: 1px solid #DED5D1;
     border-radius: 5px;
@@ -225,76 +249,116 @@
 }
 
 /* ==============================
-   PRODUCTION CARDS
+   PRODUCTION GRID
 ================================= */
 
 .production-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, 280px), 1fr)
+    );
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
 }
+
+/* ==============================
+   PRODUCTION CARD
+================================= */
 
 .production-card {
     display: flex;
     flex-direction: column;
+    align-self: start;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
     background-color: #FFFFFF;
     border: 1px solid rgba(53, 18, 31, 0.09);
-    border-radius: 10px;
-    box-shadow: 0 4px 16px rgba(53, 18, 31, 0.03);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(53, 18, 31, 0.04);
     overflow: hidden;
-    box-sizing: border-box;
-    /* Height determined by content - no fixed/min height */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .production-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(53, 18, 31, 0.08);
+    box-shadow: 0 12px 28px rgba(53, 18, 31, 0.10);
+}
+
+/* IMAGE AREA */
+
+.production-card-media {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: #EFE8E3;
 }
 
 .production-card-image {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    background-color: #EFE8E3;
-    border-bottom: 1px solid rgba(53, 18, 31, 0.06);
     display: block;
-    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
-.production-card-body {
-    padding: 16px 18px;
+/* FALLBACK WHEN IMAGE IS MISSING OR BROKEN */
+
+.production-image-placeholder {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 8px;
-    box-sizing: border-box;
-    /* Removed flex: 1 to prevent stretching */
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        #35121F 0%,
+        #633747 55%,
+        #9B7840 100%
+    );
 }
 
-.production-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 4px;
+.theatre-mask-icon {
+    font-size: 42px;
+    line-height: 1;
+    filter: grayscale(1) brightness(0) invert(1);
+    opacity: 0.9;
 }
 
-.production-category {
-    color: #9B7840;
+.placeholder-text {
+    color: #F8F3EA;
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.85;
 }
 
-.production-status {
-    padding: 5px 10px;
-    border-radius: 12px;
+/* STATUS BADGE ON IMAGE */
+
+.production-card-media .production-status {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 20px;
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: capitalize;
     white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .production-status.planning {
@@ -317,43 +381,83 @@
     color: #766B6E;
 }
 
+/* CARD BODY */
+
+.production-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    padding: 18px 18px 16px;
+}
+
+.production-category {
+    display: block;
+    color: #9B7840;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
 .production-card h3 {
+    display: -webkit-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     font-family: "Cormorant Garamond", serif;
-    font-size: 20px;
+    font-size: 23px;
     font-weight: 700;
     color: #35121F;
-    line-height: 1.3;
-    margin: 0 0 6px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.production-author {
+    margin: -3px 0 0;
+    color: #9A8D89;
+    font-size: 11px;
+    line-height: 1.5;
 }
 
 .production-description {
     color: #766B6E;
     font-size: 12px;
     line-height: 1.6;
-    margin: 0 0 10px;
+    margin: 0;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
+/* PRODUCTION DETAILS */
+
 .production-details {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 14px;
-    padding: 8px 0 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 0 0;
     border-top: 1px solid #EEE8E3;
-    margin-top: 6px;
+    margin-top: 4px;
 }
 
 .production-details div {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
+    min-width: 0;
 }
 
 .production-details span {
-    font-size: 10px;
+    font-size: 9px;
     color: #A09591;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -364,32 +468,44 @@
     font-size: 12px;
     font-weight: 600;
     color: #35121F;
+    overflow-wrap: anywhere;
 }
 
+/* CARD FOOTER */
+
 .production-card-footer {
-    padding: 8px 18px 16px;
-    box-sizing: border-box;
-    /* Removed margin-top: auto */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding-top: 8px;
+    border-top: 1px solid #F1ECE8;
 }
 
 .view-production-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     color: #9B7840;
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, gap 0.2s ease;
     white-space: nowrap;
 }
 
 .view-production-btn span {
-    font-size: 14px;
+    font-size: 16px;
+    transition: transform 0.2s ease;
 }
 
 .view-production-btn:hover {
     color: #35121F;
+    gap: 10px;
+}
+
+.view-production-btn:hover span {
+    transform: translateX(3px);
 }
 
 /* ==============================
@@ -409,7 +525,7 @@
     font-family: "Cormorant Garamond", serif;
     font-size: 26px;
     color: #35121F;
-    margin-bottom: 6px;
+    margin: 0 0 6px;
 }
 
 .production-empty-state p {
@@ -419,106 +535,9 @@
 }
 
 /* ==============================
-   RESPONSIVENESS
-   Mobile: 320px - 480px
-   Tablet: 481px - 768px
-   Small laptop: 769px - 1024px
-   Desktop: 1025px+
+   TABLET
 ================================= */
 
-/* Small laptops: 769px - 1024px */
-@media (min-width: 769px) and (max-width: 1024px) {
-    .productions-page {
-        padding: 32px 5%;
-    }
-
-    .productions-header h1 {
-        font-size: 34px;
-    }
-
-    .production-summary {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-        margin-bottom: 28px;
-    }
-
-    .production-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
-    }
-
-    .production-toolbar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-    }
-
-    .production-search {
-        width: 100%;
-        max-width: none;
-    }
-
-    .production-filters {
-        width: 100%;
-        justify-content: flex-start;
-    }
-
-    .productions-header-actions {
-        justify-content: flex-start;
-        width: 100%;
-        margin-top: 12px;
-    }
-
-    /* Desktop side-by-side card layout */
-    .production-card {
-        flex-direction: row;
-        align-items: flex-start;
-    }
-
-    .production-card-image {
-        width: 30%;
-        max-width: 180px;
-        border-bottom: none;
-        border-right: 1px solid rgba(53, 18, 31, 0.06);
-    }
-
-    .production-card-body {
-        flex: 1;
-        padding: 18px;
-    }
-
-    .production-card-footer {
-        margin-top: 0;
-        padding-bottom: 18px;
-    }
-}
-
-/* Desktop: 1025px and above */
-@media (min-width: 1025px) {
-    .production-card {
-        flex-direction: row;
-        align-items: flex-start;
-    }
-
-    .production-card-image {
-        width: 28%;
-        max-width: 200px;
-        border-bottom: none;
-        border-right: 1px solid rgba(53, 18, 31, 0.06);
-    }
-
-    .production-card-body {
-        flex: 1;
-        padding: 20px;
-    }
-
-    .production-card-footer {
-        margin-top: 0;
-        padding-bottom: 20px;
-    }
-}
-
-/* Tablet: 481px - 768px */
 @media (min-width: 481px) and (max-width: 768px) {
     .productions-page {
         padding: 28px 5%;
@@ -529,19 +548,14 @@
     }
 
     .production-summary {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
         margin-bottom: 24px;
     }
 
-    .production-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-    }
-
     .production-toolbar {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 12px;
     }
 
@@ -560,31 +574,68 @@
         margin-top: 12px;
     }
 
-    /* Side-by-side cards on tablet */
-    .production-card {
-        flex-direction: row;
-        align-items: flex-start;
-    }
-
-    .production-card-image {
-        width: 32%;
-        max-width: 140px;
-        border-bottom: none;
-        border-right: 1px solid rgba(53, 18, 31, 0.06);
-    }
-
-    .production-card-body {
-        flex: 1;
-        padding: 16px;
-    }
-
-    .production-card-footer {
-        margin-top: 0;
-        padding-bottom: 16px;
+    .production-grid {
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(min(100%, 280px), 1fr)
+        );
+        gap: 16px;
     }
 }
 
-/* Mobile: 320px - 480px */
+/* ==============================
+   SMALL LAPTOPS
+================================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .productions-page {
+        padding: 32px 5%;
+    }
+
+    .productions-header h1 {
+        font-size: 34px;
+    }
+
+    .production-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .production-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .production-search {
+        width: 100%;
+        max-width: none;
+    }
+
+    .production-filters {
+        width: 100%;
+    }
+
+    .productions-header-actions {
+        justify-content: flex-start;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .production-grid {
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(min(100%, 280px), 1fr)
+        );
+        gap: 18px;
+    }
+}
+
+/* ==============================
+   MOBILE
+================================= */
+
 @media (max-width: 480px) {
     .productions-page {
         padding: 20px 4%;
@@ -636,7 +687,7 @@
 
     .production-toolbar {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 12px;
     }
 
@@ -645,64 +696,62 @@
         max-width: none;
     }
 
+    /* Keep every filter chip on one horizontally scrollable row */
     .production-filters {
+        display: flex;
+        flex-wrap: nowrap;
         width: 100%;
-        gap: 6px;
+        max-width: 100%;
+        gap: 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
     }
 
     .production-filters button {
-        flex: 1;
-        min-width: unset;
-        padding: 8px 12px;
+        flex: 0 0 auto;
+        min-width: max-content;
+        padding: 8px 13px;
         font-size: 11px;
     }
 
     .production-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
     }
 
-    /* Stacked card layout on mobile */
     .production-card {
+        width: 100%;
         flex-direction: column;
-        align-items: stretch;
+        height: auto;
+        min-height: 0;
     }
 
-    .production-card-image {
+    .production-card-media {
         width: 100%;
-        max-width: none;
-        height: auto;
         aspect-ratio: 16 / 9;
-        border-bottom: 1px solid rgba(53, 18, 31, 0.06);
-        border-right: none;
     }
 
     .production-card-body {
-        padding: 14px 16px;
+        padding: 15px 16px 16px;
         gap: 8px;
-        flex: none;
-    }
-
-    .production-card-footer {
-        padding: 8px 16px 14px;
     }
 
     .production-card h3 {
-        font-size: 18px;
-        margin: 0 0 5px;
+        font-size: 21px;
     }
 
     .production-description {
         font-size: 11.5px;
         line-height: 1.55;
-        margin: 0 0 8px;
     }
 
     .production-details {
-        grid-template-columns: 1fr;
-        gap: 6px;
-        padding: 8px 0 0;
-        margin-top: 4px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding-top: 10px;
     }
 
     .production-details span {
@@ -713,11 +762,12 @@
         font-size: 11.5px;
     }
 
+    .production-card-footer {
+        padding-top: 10px;
+    }
+
     .view-production-btn {
         font-size: 11.5px;
-        justify-content: center;
-        width: 100%;
-        text-align: center;
     }
 
     .production-empty-state {
